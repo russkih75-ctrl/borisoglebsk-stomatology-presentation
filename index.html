@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Анализ рынка стоматологии Борисоглебска</title>
+    <meta name="description" content="Интерактивная презентация: спрос в Яндексе, аудит клиник Борисоглебска, оценка упущенной выручки и шаги к росту из органики.">
+    <meta name="theme-color" content="#050505">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Анализ рынка стоматологии в Борисоглебске">
+    <meta property="og:description" content="Спрос по Wordstat, сравнение клиник, SEO-оценка и расчёт потерь. Презентация для владельцев стоматологий.">
+    <meta property="og:url" content="" id="meta-og-url">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Анализ рынка стоматологии в Борисоглебске">
+    <meta name="twitter:description" content="Спрос по Wordstat, сравнение клиник, SEO-оценка и расчёт потерь.">
+    <link rel="canonical" href="" id="link-canonical">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --text-main: #e0e0e0;
+            --text-muted: #888888;
+            --accent: #4facfe;
+            --accent-secondary: #00f2fe;
+            --accent-glow: rgba(79, 172, 254, 0.2);
+            --border: #1f1f1f;
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-weight: 300;
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Progress Bar (Gamification) */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            z-index: 1000;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+            width: 0%;
+            transition: width 0.2s ease;
+            box-shadow: 0 0 10px var(--accent);
+        }
+        .level-badge {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        /* Scroll Snapping */
+        .presentation {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scrollbar-width: none;
+        }
+        .presentation::-webkit-scrollbar { display: none; }
+
+        section {
+            min-height: 100vh;
+            width: 100vw;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 5vh 5vw;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 200;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: clamp(2rem, 5vw, 4rem); line-height: 1.1; }
+        h2 { font-size: clamp(1.8rem, 4vw, 3rem); color: #ffffff; }
+        p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 1rem auto;
+        }
+
+        .highlight { color: var(--accent); font-weight: 400; }
+
+        /* SVGs & Infographics */
+        .svg-illustration {
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 0 20px var(--accent-glow));
+            transition: transform 0.5s ease;
+        }
+        .container.visible .svg-illustration {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        /* Block 2: Keywords Gamification */
+        .game-instruction {
+            font-size: 0.9rem;
+            color: var(--accent);
+            border: 1px dashed var(--accent);
+            padding: 5px 15px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+        .keywords-wrapper {
+            margin-top: 1rem;
+            max-height: 35vh;
+            overflow-y: auto;
+            mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+            padding-bottom: 2rem;
+            width: 100%;
+        }
+        .keywords-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        .keyword-tag {
+            padding: 8px 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: #aaa;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+        .keyword-tag span { color: var(--text-muted); margin-left: 5px; font-size: 0.8rem; }
+        .keyword-tag.collected {
+            background: var(--accent-glow);
+            border-color: var(--accent);
+            color: #fff;
+            transform: scale(1.05);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+        .keyword-tag.collected span { color: var(--accent-secondary); }
+
+        /* Block 4: Table */
+        .table-hint {
+            display: none;
+            font-size: 0.8rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        .table-wrapper {
+            width: 100%;
+            max-height: 50vh;
+            overflow: auto;
+            margin-top: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.01);
+        }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85rem; }
+        th, td { padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+        th.col-why, td.col-why { white-space: normal; max-width: 260px; font-size: 0.8rem; line-height: 1.35; }
+        th { background: rgba(10, 10, 10, 0.95); position: sticky; top: 0; color: #fff; z-index: 10; font-size: 0.75rem; text-transform: uppercase; }
+        .score-high { color: #4caf50; font-weight: bold; }
+        .score-mid { color: #ff9800; font-weight: bold; }
+        .score-low { color: #f44336; font-weight: bold; }
+        .score-none { color: var(--text-muted); }
+        a.maps-link {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(79, 172, 254, 0.35);
+            transition: color 0.2s, border-color 0.2s;
+        }
+        a.maps-link:hover { color: #fff; border-bottom-color: var(--accent); }
+
+        /* Block 5: Financials */
+        .finance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            width: 100%;
+        }
+        .finance-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            padding: 2rem 1.5rem;
+            border-radius: 16px;
+            transition: transform 0.3s ease;
+        }
+        .finance-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.1); }
+        .finance-card h3 { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+        .finance-card .amount { font-size: 2.5rem; font-weight: 200; color: #fff; }
+        .finance-card .amount.loss { color: #ff4d4f; text-shadow: 0 0 15px rgba(255,77,79,0.2); }
+        .finance-card .amount.gain { color: var(--accent); text-shadow: 0 0 15px var(--accent-glow); }
+
+        /* Block 8: Tariffs */
+        .tariffs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            width: 100%;
+        }
+        .tariff-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: left;
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .tariff-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+        .tariff-card h3 { font-size: 1.2rem; color: #fff; margin-bottom: 1rem; }
+        .tariff-card .price { font-size: 2rem; color: var(--accent); margin-bottom: 1.5rem; font-weight: 200; line-height: 1.1; }
+        .tariff-card .price span { font-size: 0.9rem; color: var(--text-muted); display: block; }
+        .tariff-card ul { list-style: none; padding: 0; }
+        .tariff-card ul li { margin-bottom: 0.8rem; font-size: 0.85rem; color: var(--text-muted); position: relative; padding-left: 1.5rem; }
+        .tariff-card ul li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); }
+        .tariff-card.highlight-card { border-color: var(--accent); background: rgba(79, 172, 254, 0.05); }
+        .tariff-card.highlight-card::after { content: 'ХИТ'; position: absolute; top: 15px; right: -30px; background: var(--accent); color: #000; padding: 5px 30px; font-size: 0.7rem; font-weight: bold; transform: rotate(45deg); }
+
+        /* Block 9: Contacts & CTA */
+        .cta-box {
+            background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 3rem 1.5rem;
+            border-radius: 20px;
+            width: 100%;
+        }
+        .links-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+        .btn { padding: 12px 24px; background: rgba(255,255,255,0.05); border: 1px solid var(--accent); color: #fff; text-decoration: none; border-radius: 30px; transition: all 0.3s; font-size: 0.9rem; }
+        .btn:hover { background: var(--accent); color: #000; box-shadow: 0 0 15px var(--accent-glow); }
+        
+        .contacts-grid { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+        .contact-item { padding: 15px 25px; background: #1a1a1a; border-radius: 12px; color: #fff; text-decoration: none; border: 1px solid #333; transition: all 0.3s; display: flex; align-items: center; gap: 10px; font-size: 0.95rem; }
+        .contact-item:hover { border-color: var(--accent); transform: translateY(-3px); background: rgba(255,255,255,0.05); }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0.5;
+            animation: bounce 2s infinite;
+        }
+        .scroll-indicator svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-10px) translateX(-50%); }
+            60% { transform: translateY(-5px) translateX(-50%); }
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 var(--accent-glow); }
+            70% { box-shadow: 0 0 0 10px rgba(0,0,0,0); }
+            100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            section { padding: 8vh 5vw; justify-content: flex-start; }
+            .svg-illustration { max-width: 120px; margin-bottom: 1rem; }
+            .table-hint { display: block; }
+            .finance-card, .tariff-card { padding: 1.5rem 1rem; }
+            .finance-card .amount { font-size: 2rem; }
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.5rem; }
+            p { font-size: 0.95rem; }
+            .cta-box { padding: 2rem 1rem; }
+            .contact-item { width: 100%; justify-content: center; }
+        }
+
+        /* Публикация по ссылке: панель «поделиться» */
+        .presentation {
+            padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+        }
+        .share-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1001;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            align-items: center;
+            padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
+            background: rgba(5, 5, 5, 0.94);
+            border-top: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.45);
+        }
+        .share-bar button {
+            font-family: var(--font-main);
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.55rem 1rem;
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            background: rgba(79, 172, 254, 0.12);
+            color: var(--accent);
+            cursor: pointer;
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+        .share-bar button:hover {
+            background: rgba(79, 172, 254, 0.22);
+            box-shadow: 0 0 16px var(--accent-glow);
+        }
+        .share-bar button.secondary {
+            border-color: var(--border);
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .share-bar button.secondary:hover {
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .share-bar .share-hint {
+            width: 100%;
+            text-align: center;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+            margin: 0;
+        }
+        .share-toast {
+            position: fixed;
+            bottom: 5.5rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(120%);
+            z-index: 1002;
+            max-width: min(90vw, 360px);
+            padding: 0.65rem 1rem;
+            border-radius: 12px;
+            background: rgba(20, 20, 20, 0.98);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            font-size: 0.85rem;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.35s ease, opacity 0.35s ease;
+        }
+        .share-toast.visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+<div class="level-badge" id="levelBadge">Уровень: 1/9</div>
+
+<div class="presentation" id="presentation">
+
+    <!-- БЛОК 1: Введение -->
+    <section id="block-1">
+        <div class="container">
+            <!-- SVG: Аналитик / Радар -->
+            <svg class="svg-illustration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#4facfe" />
+                        <stop offset="100%" stop-color="#00f2fe" />
+                    </linearGradient>
+                </defs>
+                <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2"/>
+                <circle cx="100" cy="100" r="60" fill="none" stroke="url(#grad1)" stroke-width="4" stroke-dasharray="10 10">
+                    <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="20s" repeatCount="indefinite"/>
+                </circle>
+                <path d="M85 75 L115 100 L85 125 Z" fill="url(#grad1)" opacity="0.8"/>
+                <circle cx="100" cy="100" r="20" fill="none" stroke="#fff" stroke-width="2"/>
+                <line x1="115" y1="115" x2="140" y2="140" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+
+            <h1 style="font-size: clamp(1.8rem, 4vw, 3.8rem); line-height: 1.2;">Анализ рынка стоматологии <br><span class="highlight">в Борисоглебске</span></h1>
+            <p style="font-size: clamp(1.1rem, 2vw, 1.6rem); color: #fff; margin-bottom: 1.5rem;">Посмотрите, на каком месте ваша стоматология и ознакомьтесь с конкурентами.</p>
+            <p>Узнайте, как именно пациенты ищут стоматологию в Борисоглебске, как улучшить свои позиции в поиске и кратно увеличить посещаемость.</p>
+            <p style="font-size: 0.9rem; margin-top: 1.5rem; opacity: 0.8;">Пожалуйста, не ругайтесь на эту презентацию. Она вас <span class="highlight">ни к чему не обязывает</span>.</p>
+            <p style="font-size: 0.9rem; margin-top: 1.5rem;">Скролльте вниз <br>↓</p>
+        </div>
+        <div class="scroll-indicator"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+    </section>
+
+    <!-- БЛОК 2: Спрос и Ключевые слова (Геймификация) -->
+    <section id="block-2">
+        <div class="container">
+            <!-- SVG: Магнит трафика -->
+            <svg class="svg-illustration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <path d="M60 140 C 60 80, 140 80, 140 140" fill="none" stroke="url(#grad1)" stroke-width="15" stroke-linecap="round"/>
+                <rect x="50" y="140" width="20" height="30" fill="#fff" rx="5"/>
+                <rect x="130" y="140" width="20" height="30" fill="#fff" rx="5"/>
+                <circle cx="100" cy="60" r="5" fill="#00f2fe"><animate attributeName="cy" values="20;60" dur="1s" repeatCount="indefinite"/></circle>
+                <circle cx="80" cy="70" r="4" fill="#4facfe"><animate attributeName="cy" values="30;70" dur="1.2s" repeatCount="indefinite"/></circle>
+                <circle cx="120" cy="70" r="6" fill="#fff"><animate attributeName="cy" values="10;70" dur="0.8s" repeatCount="indefinite"/></circle>
+            </svg>
+
+            <h2>Рынок Борисоглебска: <span class="highlight">2 290</span> запросов</h2>
+            <p>Это горячий спрос в Яндексе (по Вордстату, регион Воронежская область). Кликайте на ключевые слова, чтобы «собрать» их себе.</p>
+            
+            <div class="game-instruction" id="gameCounter">Собрано ключей: 0 / 5</div>
+
+            <div class="keywords-wrapper">
+                <div class="keywords-grid" id="keywordsGrid">
+                    <div class="keyword-tag">стоматология борисоглебск <span>2 290</span></div>
+                    <div class="keyword-tag">стоматология небо <span>502</span></div>
+                    <div class="keyword-tag">стоматология телефон <span>337</span></div>
+                    <div class="keyword-tag">стоматология северный <span>266</span></div>
+                    <div class="keyword-tag">дентин борисоглебск <span>151</span></div>
+                    <div class="keyword-tag">стоматология тари <span>123</span></div>
+                    <div class="keyword-tag">брекеты борисоглебск <span>63</span></div>
+                    <div class="keyword-tag">стоматология цены <span>38</span></div>
+                    <div class="keyword-tag">чистка зубов <span>31</span></div>
+                    <div class="keyword-tag">удаление зуба <span>25</span></div>
+                    <div class="keyword-tag">удаление мудрости <span>12</span></div>
+                    <div class="keyword-tag">сколько брекеты <span>21</span></div>
+                    <div class="keyword-tag">брекеты цена <span>16</span></div>
+                    <div class="keyword-tag">протезирование <span>11</span></div>
+                    <div class="keyword-tag">имплантация зубов <span>5</span></div>
+                    <div class="keyword-tag">лечение зубов <span>5</span></div>
+                    <div class="keyword-tag">небо цены <span>9</span></div>
+                    <div class="keyword-tag">в борисоглебском <span>162</span></div>
+                    <div class="keyword-tag">северный микрорайон <span>141</span></div>
+                    <div class="keyword-tag">врачи борисоглебск <span>88</span></div>
+                    <div class="keyword-tag">небо телефон <span>109</span></div>
+                    <div class="keyword-tag">поставить брекеты <span>15</span></div>
+                    <div class="keyword-tag">стоимость брекетов <span>14</span></div>
+                    <div class="keyword-tag">имплантация (все формы) <span>9</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК 3: Проблема (Потери) -->
+    <section id="block-3">
+        <div class="container">
+            <!-- SVG: Утечка / Воронка -->
+            <svg class="svg-illustration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <path d="M40 40 L160 40 L120 120 L120 180 L80 180 L80 120 Z" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="4"/>
+                <path d="M50 50 L150 50 L115 120 L85 120 Z" fill="url(#grad1)" opacity="0.3"/>
+                <circle cx="100" cy="150" r="5" fill="#ff4d4f">
+                    <animate attributeName="cy" values="150;220" dur="1s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="1;0" dur="1s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="100" cy="170" r="5" fill="#ff4d4f">
+                    <animate attributeName="cy" values="170;240" dur="1s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="1;0" dur="1s" repeatCount="indefinite"/>
+                </circle>
+                <path d="M125 140 L145 160 M145 140 L125 160" stroke="#ff4d4f" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+
+            <h2>Почему пациенты уходят к <span style="color: #ff4d4f;">конкурентам</span>?</h2>
+            <p>Поисковик показывает выше те сайты, которые технически идеальны: быстро грузятся, имеют правильную разметку (Schema) и вызывают доверие.</p>
+            <p>Если сайт имеет ошибки (или его нет) — Яндекс занижает вас. Вы не получаете клики и теряете горячих пациентов каждый день.</p>
+        </div>
+    </section>
+
+    <!-- БЛОК 4: Сравнительная таблица -->
+    <section id="block-4">
+        <div class="container" style="max-width: 1400px;">
+            <!-- SVG: Пьедестал / Рейтинг -->
+            <svg class="svg-illustration" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 1rem;">
+                <rect x="80" y="20" width="40" height="80" fill="url(#grad1)"/>
+                <rect x="30" y="50" width="40" height="50" fill="rgba(255,255,255,0.1)"/>
+                <rect x="130" y="60" width="40" height="40" fill="rgba(255,255,255,0.05)"/>
+                <text x="100" y="50" fill="#fff" font-size="20" text-anchor="middle" font-family="sans-serif" font-weight="bold">1</text>
+                <text x="50" y="75" fill="#aaa" font-size="16" text-anchor="middle" font-family="sans-serif">2</text>
+                <text x="150" y="85" fill="#666" font-size="14" text-anchor="middle" font-family="sans-serif">3</text>
+            </svg>
+
+            <h2 style="margin-bottom: 0.5rem;">Аудит <span class="highlight">ключевых клиник</span> Борисоглебска</h2>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">SEO Score (IndexLift, главная, 2026-04-13), условные потери при базе 100 000 ₽/мес с органики и <strong>оценка доли рынка</strong> по смеси брендовых запросов Вордстата и силы сайта. Это не доля кликов из Метрики: реальная доля без позиций и веб-аналитики неизвестна.</p>
+            
+            <div class="table-hint">👈 Свайпайте таблицу вправо-влево 👉</div>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Клиника</th>
+                            <th>Канал</th>
+                            <th>SEO Score</th>
+                            <th>Доля рынка (оценка)</th>
+                            <th class="col-why">Почему такая доля</th>
+                            <th>Упущено %</th>
+                            <th>Иллюстрация потерь</th>
+                            <th class="col-why">Главная проблема (аудит)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><a href="https://yandex.ru/maps/org/sky/183140062711/" class="maps-link" target="_blank" rel="noopener noreferrer">Небо</a></td><td>Сайт</td><td class="score-high">85</td><td>23%</td><td class="col-why">Лидер по бренду в Вордстате (небо + телефон) и высокий SEO; суммарно тянет наибольшую долю «видимого» спроса в выборке.</td><td>15%</td><td>~15 000 ₽/мес</td><td class="col-why">Сигналы Яндекса/GEO и разметка ниже потенциала (см. отчёт).</td></tr>
+                        <tr><td><a href="https://yandex.ru/maps/org/dentin/154131254410/" class="maps-link" target="_blank" rel="noopener noreferrer">Дентин</a></td><td>Сайт</td><td class="score-high">83</td><td>17%</td><td class="col-why">Сильный брендовый хвост «дентин» в топе Вордстата плюс устойчивый сайт на конструкторе.</td><td>17%</td><td>~17 000 ₽/мес</td><td class="col-why">Конструктор clients.site: донастроить schema и коммерческие блоки.</td></tr>
+                        <tr><td><a href="https://yandex.ru/maps/org/s_denta/119536415698/" class="maps-link" target="_blank" rel="noopener noreferrer">С-Дента</a></td><td>Сайт</td><td class="score-high">87</td><td>16%</td><td class="col-why">Максимальный SEO Score в пакете; в явных брендовых запросах Вордстата — меньше, чем у «Небо».</td><td>13%</td><td>~13 000 ₽/мес</td><td class="col-why">Дожать юридические/коммерческие сигналы под Яндекс.</td></tr>
+                        <tr><td><a href="https://yandex.ru/maps/org/dental_t/102037888340/" class="maps-link" target="_blank" rel="noopener noreferrer">Дентал-Т</a></td><td>Сайт</td><td class="score-high">85</td><td>16%</td><td class="col-why">Сильный сайт dental-t.ru; бренд слабее представлен в топе запросов, чем «Небо»/«Дентин».</td><td>15%</td><td>~15 000 ₽/мес</td><td class="col-why">Типовые доработки разметки и полноты коммерческого слоя.</td></tr>
+                        <tr><td><a href="https://yandex.ru/maps/org/tari/30982154783/" class="maps-link" target="_blank" rel="noopener noreferrer">Тари</a></td><td>Сайт</td><td class="score-mid">79</td><td>14%</td><td class="col-why">Заметный бренд «тари» в Вордстате; SEO ниже лидеров — доля смещается к сильным сайтам.</td><td>21%</td><td>~21 000 ₽/мес</td><td class="col-why">Больше FAIL в аудите, слабее блок контента и сигналов.</td></tr>
+                        <tr><td><a href="https://yandex.ru/maps/org/stomatologicheskaya_poliklinika/48016447072/" class="maps-link" target="_blank" rel="noopener noreferrer">Борисоглебская стом. поликлиника</a></td><td>Карты (сайт не в карточке)</td><td class="score-none">—</td><td>10%</td><td class="col-why">Высокий спрос по «северный» в Вордстате (связь с адресом), но без нормального URL в карточке — органика ограничена.</td><td>~90%</td><td style="color:#ff4d4f;">~90 000 ₽/мес</td><td class="col-why">Нет выделенного сайта в профиле для SEO-контура.</td></tr>
+                        <tr><td><a href="https://yandex.ru/maps/org/stomatologiya_ip_kolmakov_v_m_/98606957510/" class="maps-link" target="_blank" rel="noopener noreferrer">Стоматология ИП Колмаков В. М.</a></td><td>Только Карты</td><td class="score-none">—</td><td>1%</td><td class="col-why">Нет сайта в карточке — почти весь поисковый спрос уходит на клиники с URL.</td><td>~95%</td><td style="color:#ff4d4f;">~95 000 ₽/мес</td><td class="col-why">Нет страницы для индексации под коммерческие запросы.</td></tr>
+                        <tr><td><a href="https://yandex.ru/maps/10675/borisoglebsk/search/%D1%81%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%20%D0%B1%D0%BE%D1%80%D0%B8%D1%81%D0%BE%D0%B3%D0%BB%D0%B5%D0%B1%D1%81%D0%BA/" class="maps-link" target="_blank" rel="noopener noreferrer">Прочие кабинеты и ИП</a></td><td>Разное</td><td class="score-none">—</td><td>3%</td><td class="col-why">Длинный хвост малых точек с низкой брендовой узнаваемостью в Вордстате.</td><td>~85%</td><td style="color:#ff4d4f;">~85 000 ₽/мес</td><td class="col-why">Слабая цифровая видимость в совокупности.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК 5: Математика потерь и роста -->
+    <section id="block-5">
+        <div class="container">
+            <!-- SVG: График роста -->
+            <svg class="svg-illustration" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 130 L180 130" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+                <path d="M20 130 L20 20" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+                <path d="M20 110 L60 90 L100 100 L140 50 L180 20" fill="none" stroke="url(#grad1)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="180" cy="20" r="6" fill="#fff"/>
+                <circle cx="140" cy="50" r="4" fill="#4facfe"/>
+                <circle cx="100" cy="100" r="4" fill="#4facfe"/>
+                <circle cx="60" cy="90" r="4" fill="#4facfe"/>
+            </svg>
+
+            <h2>Сколько вы <span style="color: #ff4d4f;">теряете</span> и сколько можете <span class="highlight">заработать</span>?</h2>
+            <p>В таблице взята консервативная база: 100 000 ₽ выручки с органики. По Вордстату ядро «стоматология борисоглебск» — порядка 2 300 показов (регион Воронежская область); реальный объём рынка по всем формулировкам выше.</p>
+            
+            <div class="finance-grid">
+                <div class="finance-card">
+                    <h3>Ошибки SEO на сайте</h3>
+                    <div class="amount loss">-20% ... -30%</div>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">Отдаете пациентов конкурентам из-за долгой загрузки или отсутствия микроразметки.</p>
+                </div>
+                <div class="finance-card">
+                    <h3>Если нет сайта</h3>
+                    <div class="amount loss">-70% ... -95%</div>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">Полностью отрезаны от поискового трафика. Люди ищут цены, но находят не вас.</p>
+                </div>
+                <div class="finance-card" style="border-color: var(--accent);">
+                    <h3>Потенциал роста</h3>
+                    <div class="amount gain">в 1.5 - 3 раза</div>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">Исправление ошибок или создание SEO-сайта кратно увеличивает поток заявок.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК 6: Решение -->
+    <section id="block-6">
+        <div class="container">
+            <!-- SVG: Шестеренка / Настройка -->
+            <svg class="svg-illustration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <path d="M100 40 A 60 60 0 1 0 100 160 A 60 60 0 1 0 100 40 Z" fill="none" stroke="url(#grad1)" stroke-width="15" stroke-dasharray="30 15"/>
+                <circle cx="100" cy="100" r="25" fill="none" stroke="#fff" stroke-width="8"/>
+                <path d="M100 75 L100 125 M75 100 L125 100" stroke="#fff" stroke-width="8" stroke-linecap="round">
+                    <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="90 100 100" dur="5s" repeatCount="indefinite"/>
+                </path>
+            </svg>
+
+            <h2>Как направить трафик <span class="highlight">на себя</span>?</h2>
+            <p>SEO в 2026 году — это точная инженерия. Чтобы забрать пациентов из поиска, нужно:</p>
+            <div style="text-align: left; max-width: 600px; margin: 1.5rem auto; color: var(--text-muted); font-size: 1.1rem; background: rgba(255,255,255,0.02); padding: 2rem; border-radius: 15px; border: 1px solid var(--border);">
+                <p style="margin-bottom: 0.8rem;">✓ <b style="color:#fff;">Ускорить сайт</b> (оптимизация кода и изображений).</p>
+                <p style="margin-bottom: 0.8rem;">✓ <b style="color:#fff;">Внедрить Schema.org</b> (чтобы Яндекс понимал, что вы клиника).</p>
+                <p style="margin-bottom: 0.8rem;">✓ <b style="color:#fff;">Добавить коммерческие факторы</b> (цены, врачи, отзывы).</p>
+                <p style="margin-bottom: 0;">✓ <b style="color:#fff;">Создать сайт</b> (если вы работаете только через соцсети — это приоритет).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК 8: Тарифы -->
+    <section id="block-8">
+        <div class="container">
+            <!-- SVG: Ракета / Запуск -->
+            <svg class="svg-illustration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="max-width: 120px;">
+                <path d="M100 20 L140 80 L140 140 L100 160 L60 140 L60 80 Z" fill="none" stroke="url(#grad1)" stroke-width="8" stroke-linejoin="round"/>
+                <path d="M100 160 L80 190 L120 190 Z" fill="url(#grad1)" opacity="0.8"/>
+                <circle cx="100" cy="90" r="15" fill="none" stroke="#fff" stroke-width="4"/>
+            </svg>
+
+            <h2>Форматы <span class="highlight">сотрудничества</span></h2>
+            
+            <div class="tariffs-grid">
+                <div class="tariff-card">
+                    <h3>SEO-Лендинг под ключ</h3>
+                    <div class="price">80 000 ₽ <span>разово</span></div>
+                    <ul>
+                        <li>Создание SEO-оптимизированного лендинга под GEO-ключи</li>
+                        <li>Настройка под SEO и нейропоиск</li>
+                        <li>Высокая скорость загрузки</li>
+                    </ul>
+                </div>
+                
+                <div class="tariff-card">
+                    <h3>Поддержка и развитие</h3>
+                    <div class="price">5 000 ₽ <span>в месяц</span></div>
+                    <ul>
+                        <li>Всё, что входит в разовый тариф</li>
+                        <li>Оперативная доработка (4 часа в месяц)</li>
+                        <li>SEO-статьи в Дзен, VK и Одноклассники</li>
+                        <li>*Больше статей или плагин записи — индивидуально</li>
+                    </ul>
+                </div>
+
+                <div class="tariff-card">
+                    <h3>Настройка готового сайта</h3>
+                    <div class="price">от 50 000 ₽ <span>разово</span></div>
+                    <ul>
+                        <li>Настройка SEO, GEO и нейропоиска на вашем текущем сайте</li>
+                        <li>Устранение ошибок из аудита</li>
+                    </ul>
+                </div>
+
+                <div class="tariff-card highlight-card">
+                    <h3>Режим «Всё включено»</h3>
+                    <div class="price" style="font-size: 1.6rem;">Монополия в выдаче</div>
+                    <ul>
+                        <li>Отдельная страница под каждый запрос</li>
+                        <li>SEO-статьи в Дзен, VK, ОК под каждый запрос</li>
+                        <li>Посев в 10+ популярных агрегаторах</li>
+                        <li>Забираем 100% SEO-трафика</li>
+                        <li>*Опционально: настройка Яндекс.Директ (100% рекламной выдачи)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК 9: Самопроверка и Контакты -->
+    <section id="block-9">
+        <div class="container">
+            <!-- SVG: Щит / Проверка -->
+            <svg class="svg-illustration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="max-width: 100px;">
+                <path d="M100 20 L160 50 L160 110 C160 150 100 180 100 180 C100 180 40 150 40 110 L40 50 Z" fill="none" stroke="url(#grad1)" stroke-width="8" stroke-linejoin="round"/>
+                <path d="M70 100 L90 120 L130 70" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <h2>Проверьте свой сайт <span class="highlight">сами</span></h2>
+            <p>Посмотрите, как выглядят идеальные показатели на примере моего сайта (wordprais.ru). Вы можете вставить туда ссылку на свою клинику и сравнить результаты:</p>
+            
+            <div class="links-group">
+                <a href="https://pagespeed.web.dev/analysis/https-wordprais-ru/ul8erjkt37?form_factor=desktop" target="_blank" class="btn">Скорость загрузки (PageSpeed)</a>
+                <a href="https://search.google.com/test/rich-results/result?id=3N_paJyMpV2Tyt0vfXE6hg" target="_blank" class="btn">Микроразметка (Rich Results)</a>
+            </div>
+
+            <div class="cta-box" style="margin-top: 3rem;">
+                <h2>Свяжитесь со мной</h2>
+                <p>Готовы перестать терять деньги? Напишите мне, и я пришлю подробный план работ.</p>
+                
+                <div class="contacts-grid">
+                    <a href="tel:+79003045190" class="contact-item">📞 8 (900) 304-51-90</a>
+                    <a href="https://wordprais.ru/" target="_blank" rel="noopener noreferrer" class="contact-item">🌐 wordprais.ru</a>
+                    <a href="https://t.me/wordprais" target="_blank" rel="noopener noreferrer" class="contact-item">✈️ Telegram</a>
+                    <a href="https://max.ru/id341101561664_biz" target="_blank" rel="noopener noreferrer" class="contact-item">💼 MAX</a>
+                </div>
+
+                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <p style="font-size: 0.9rem;">Или введите в поиске Яндекса / Google:</p>
+                    <div class="search-mockup" style="margin-top: 0.5rem; padding: 0.5rem 1rem;">
+                        <span>🔍</span> Андрей Русских вордпресс
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<div class="share-bar" id="shareBar" role="region" aria-label="Поделиться презентацией">
+    <button type="button" id="btnCopyLink">Скопировать ссылку</button>
+    <button type="button" class="secondary" id="btnShareNative" hidden>Поделиться…</button>
+    <p class="share-hint" id="shareHint"></p>
+</div>
+<div class="share-toast" id="shareToast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+    var canonical = document.getElementById('link-canonical');
+    var ogUrl = document.getElementById('meta-og-url');
+    var toast = document.getElementById('shareToast');
+    var hint = document.getElementById('shareHint');
+    var btnCopy = document.getElementById('btnCopyLink');
+    var btnShare = document.getElementById('btnShareNative');
+
+    function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('visible');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () { toast.classList.remove('visible'); }, 3200);
+    }
+
+    function isHttpPage() {
+        return /^https?:$/i.test(window.location.protocol);
+    }
+
+    function syncUrlMeta() {
+        if (!isHttpPage()) return;
+        var u = window.location.href.split('#')[0];
+        if (canonical) canonical.setAttribute('href', u);
+        if (ogUrl) ogUrl.setAttribute('content', u);
+    }
+
+    syncUrlMeta();
+
+    if (isHttpPage()) {
+        hint.textContent = 'Откройте эту страницу по ссылке и отправьте её коллегам — один файл, без регистрации.';
+    } else {
+        hint.innerHTML = 'Чтобы получить ссылку для отправки в чат: выложите этот HTML на хостинг (например <a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Netlify Drop</a> — перетащите файл) или загрузите на свой сайт.';
+    }
+
+    if (navigator.share && isHttpPage()) {
+        btnShare.hidden = false;
+        btnShare.addEventListener('click', function () {
+            navigator.share({
+                title: document.title,
+                text: 'Презентация: анализ рынка стоматологии в Борисоглебске',
+                url: window.location.href
+            }).catch(function () {});
+        });
+    }
+
+    btnCopy.addEventListener('click', function () {
+        var url = isHttpPage() ? window.location.href : '';
+        if (!url) {
+            showToast('Сначала опубликуйте файл в интернете — с локального диска ссылку не скопировать.');
+            return;
+        }
+        function done() { showToast('Ссылка скопирована — можно вставить в мессенджер или почту.'); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(function () {
+                fallbackCopy(url, done);
+            });
+        } else {
+            fallbackCopy(url, done);
+        }
+    });
+
+    function fallbackCopy(text, cb) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+            document.execCommand('copy');
+            if (cb) cb();
+        } catch (e) {
+            showToast('Не удалось скопировать. Выделите адрес вручную в строке браузера.');
+        }
+        document.body.removeChild(ta);
+    }
+})();
+</script>
+
+<script>
+    // Intersection Observer for Animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.container').forEach((el) => {
+        observer.observe(el);
+    });
+
+    // Progress Bar & Level Indicator
+    const presentation = document.getElementById('presentation');
+    const progressBar = document.getElementById('progressBar');
+    const levelBadge = document.getElementById('levelBadge');
+    const sections = document.querySelectorAll('section');
+    const totalSections = sections.length;
+
+    presentation.addEventListener('scroll', () => {
+        const scrollTop = presentation.scrollTop;
+        const scrollHeight = presentation.scrollHeight - presentation.clientHeight;
+        const scrollPercent = (scrollTop / scrollHeight) * 100;
+        progressBar.style.width = scrollPercent + '%';
+
+        // Calculate current section (Level)
+        let currentSection = Math.round((scrollTop / presentation.clientHeight)) + 1;
+        if(currentSection > totalSections) currentSection = totalSections;
+        levelBadge.innerText = `Уровень: ${currentSection}/${totalSections}`;
+    });
+
+    // Gamification: Keyword Collection
+    const keywords = document.querySelectorAll('.keyword-tag');
+    const gameCounter = document.getElementById('gameCounter');
+    let collectedCount = 0;
+    const targetCount = 5;
+
+    keywords.forEach(keyword => {
+        keyword.addEventListener('click', function() {
+            if (!this.classList.contains('collected')) {
+                this.classList.add('collected');
+                collectedCount++;
+                if (collectedCount < targetCount) {
+                    gameCounter.innerText = `Собрано ключей: ${collectedCount} / ${targetCount}`;
+                } else if (collectedCount === targetCount) {
+                    gameCounter.innerText = `Отлично! Вы собрали базу 🎯`;
+                    gameCounter.style.background = 'rgba(79, 172, 254, 0.2)';
+                    gameCounter.style.animation = 'none';
+                } else {
+                    gameCounter.innerText = `Собрано: ${collectedCount} (Максимум!)`;
+                }
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
